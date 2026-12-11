@@ -8,6 +8,7 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:'Trebuchet MS',Arial,sans-serif;
@@ -16,43 +17,78 @@ body{
  background:linear-gradient(135deg,#ffe0ef,#e8ddff,#d9f3ff);
  overflow-x:hidden;
 }
+
 .page{
  display:none;
  min-height:100vh;
- padding:35px 18px 60px;
+ padding:35px 18px 55px;
  align-items:center;
  justify-content:center;
  flex-direction:column;
  position:relative;
  overflow:hidden;
 }
-.page.active{display:flex;animation:fade .7s}
+
+.page.active{
+ display:flex;
+ animation:fade .7s;
+}
+
 @keyframes fade{
  from{opacity:0;transform:translateY(15px)}
  to{opacity:1;transform:translateY(0)}
 }
-h1{font-size:clamp(30px,8vw,48px);margin:12px 0;color:#d34e91}
+
+h1{
+ font-size:clamp(30px,8vw,48px);
+ margin:12px 0;
+ color:#d34e91;
+}
+
 h2{font-size:27px;color:#a44d91}
-p{font-size:18px;line-height:1.6;max-width:600px}
+
+p{
+ font-size:18px;
+ line-height:1.6;
+ max-width:600px;
+}
+
 .btn{
- border:0;border-radius:30px;padding:14px 25px;
+ border:0;
+ border-radius:30px;
+ padding:14px 25px;
  background:linear-gradient(45deg,#ed70a9,#a978df);
- color:white;font-size:17px;font-weight:bold;
- margin:10px;cursor:pointer;
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+ margin:10px;
+ cursor:pointer;
  box-shadow:0 5px 15px #b77aa966;
 }
+
 .btn:active{transform:scale(.96)}
+
 .small{font-size:14px;opacity:.8}
+
 .emoji{font-size:65px;margin:15px}
+
 /* Floating decorations */
 .floating{
- position:fixed;bottom:-50px;pointer-events:none;
- animation:floatUp linear forwards;z-index:10;
+ position:fixed;
+ bottom:-50px;
+ pointer-events:none;
+ animation:floatUp linear forwards;
+ z-index:10;
 }
+
 @keyframes floatUp{
- to{transform:translateY(-115vh) rotate(360deg);opacity:0}
+ to{
+  transform:translateY(-115vh) rotate(360deg);
+  opacity:0;
+ }
 }
-/* Mirror photo frame */
+
+/* Beautiful mirror photo frame */
 .mirror{
  width:min(82vw,340px);
  padding:15px;
@@ -61,227 +97,411 @@ p{font-size:18px;line-height:1.6;max-width:600px}
  background:linear-gradient(135deg,#fff2d2,#e9b85d,#fff4d7,#c58b35);
  box-shadow:0 0 0 6px #fff4d8,0 0 35px #c98b9d;
 }
+
 .mirror img{
- display:block;width:100%;height:390px;
- object-fit:cover;border-radius:48% 48% 10px 10px;
+ display:block;
+ width:100%;
+ height:390px;
+ object-fit:cover;
+ border-radius:48% 48% 10px 10px;
  border:5px solid #fff5df;
 }
-.photo-caption{font-size:20px;font-weight:bold;margin-top:15px}
-/* Cake */
-.cake{font-size:105px;filter:drop-shadow(0 8px 5px #a66)}
-/* Letter */
+
+.photo-caption{
+ font-size:20px;
+ font-weight:bold;
+ margin-top:15px;
+}
+
+/* Birthday cake */
+.cake{
+ font-size:105px;
+ filter:drop-shadow(0 8px 5px #a66);
+}
+
+/* Surprise letter */
 .letter{
- background:#fffaf0;border:3px solid #edb7ce;
- border-radius:20px;padding:25px;
- max-width:540px;width:100%;
+ background:#fffaf0;
+ border:3px solid #edb7ce;
+ border-radius:20px;
+ padding:25px;
+ max-width:540px;
+ width:100%;
  box-shadow:0 8px 25px #a66a8b33;
- text-align:left;line-height:1.8;font-size:18px;
+ text-align:left;
+ line-height:1.8;
+ font-size:18px;
 }
+
 #letterText{display:none}
+
+/* Fireworks */
 #fireworks{
- position:fixed;inset:0;width:100%;height:100%;
- pointer-events:none;z-index:20;
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ z-index:20;
 }
+
 .page-number{
- position:absolute;bottom:15px;font-size:13px;opacity:.65;
+ position:absolute;
+ bottom:15px;
+ font-size:13px;
+ opacity:.65;
 }
 </style>
 </head>
 
 <body>
 
+<!-- Background music: upload birthday-song.mp3 beside index.html -->
 <audio id="music" loop preload="auto">
  <source src="./birthday-song.mp3" type="audio/mpeg">
 </audio>
 
 <canvas id="fireworks"></canvas>
 
-<!-- PAGE 1 -->
+<!-- PAGE 1: WELCOME -->
 <section class="page active" id="page1">
+
  <div class="emoji">🎁💗🎈</div>
+
  <h1>Hey Shishir!</h1>
+
  <h2>Someone has a special surprise for you...</h2>
- <p>A little world of happiness is waiting for you. Are you ready?</p>
- <button class="btn" onclick="startWebsite()">💌 Open Me</button>
- <p class="small">Made with lots of love by Jyotismay ❤️</p>
+
+ <p>
+  A little world of happiness is waiting for you.
+  Are you ready?
+ </p>
+
+ <button class="btn" onclick="startWebsite()">
+  💌 Open Me
+ </button>
+
+ <p class="small">
+  Made with lots of love by Jyotismay ❤️
+ </p>
+
  <div class="page-number">Page 1 of 5</div>
 </section>
 
-<!-- PAGE 2 -->
+
+<!-- PAGE 2: MAIN PHOTO -->
 <section class="page" id="page2">
+
  <h1>Happy Birthday Shishir! 🎂</h1>
+
  <div class="mirror">
-  <img src="./shishir.jpg" alt="Shishir Birthday Photo"
-   onerror="this.alt='Upload your photo as shishir.jpg';">
+  <img
+   src="./shishir.jpg"
+   alt="Shishir Birthday Photo"
+   onerror="this.alt='Please upload your photo as shishir.jpg';"
+  >
  </div>
- <div class="photo-caption">⭐ The Birthday Star ⭐</div>
- <p>May your smile shine brighter than all the stars! ✨</p>
- <button class="btn" onclick="nextPage(3)">Next Surprise ➜</button>
+
+ <div class="photo-caption">
+  ⭐ The Birthday Star ⭐
+ </div>
+
+ <p>
+  May your smile shine brighter than all the stars! ✨
+ </p>
+
+ <button class="btn" onclick="nextPage(3)">
+  Next Surprise ➜
+ </button>
+
  <div class="page-number">Page 2 of 5</div>
 </section>
 
-<!-- PAGE 3 -->
+
+<!-- PAGE 3: BIRTHDAY CAKE -->
 <section class="page" id="page3">
+
  <div class="emoji">🎉🎈🎊</div>
+
  <h1>Birthday Cake Time!</h1>
+
  <div class="cake" id="cake">🎂</div>
- <h2 id="cakeMessage">Make a wish, Shishir! 🌟</h2>
- <p>Tap the button to blow out your candles!</p>
- <button class="btn" onclick="blowCandles()">🕯️ Blow the Candles</button>
- <button class="btn" onclick="nextPage(4)">Next Surprise ➜</button>
+
+ <h2 id="cakeMessage">
+  Make a wish, Shishir! 🌟
+ </h2>
+
+ <p>
+  Tap the button to blow out your candles!
+ </p>
+
+ <button class="btn" onclick="blowCandles()">
+  🕯️ Blow the Candles
+ </button>
+
+ <button class="btn" onclick="nextPage(4)">
+  Next Surprise ➜
+ </button>
+
  <div class="page-number">Page 3 of 5</div>
 </section>
 
-<!-- PAGE 4 -->
+
+<!-- PAGE 4: SURPRISE LETTER -->
 <section class="page" id="page4">
+
  <div class="emoji">💌🌹💖</div>
+
  <h1>A Special Letter</h1>
+
  <div class="letter">
-  <h2 style="text-align:center">Dear Shishir, ❤️</h2>
+
+  <h2 style="text-align:center">
+   Dear Shishir, ❤️
+  </h2>
+
   <div id="letterText">
-   On your special day, I wish you endless happiness, good health,
-   success and beautiful memories.
+
+   On your special day, I wish you endless happiness,
+   good health, success and beautiful memories.
+
    <br><br>
-   May every dream you have come true. Keep smiling, keep shining
-   and always stay amazing!
+
+   May every dream you have come true.
+   Keep smiling, keep shining and always stay amazing!
+
    <br><br>
+
    Happy Birthday once again, brother! 🎂
+
    <br><br>
+
    With lots of love,<br>
    <b>Jyotismay 💗</b>
+
   </div>
+
   <div id="letterHint" style="text-align:center">
    A little message is waiting inside...
   </div>
+
  </div>
- <button class="btn" onclick="openLetter()">💗 Open Your Letter</button>
- <button class="btn" onclick="nextPage(5)">Final Surprise ➜</button>
+
+ <button class="btn" onclick="openLetter()">
+  💗 Open Your Letter
+ </button>
+
+ <button class="btn" onclick="nextPage(5)">
+  Final Surprise ➜
+ </button>
+
  <div class="page-number">Page 4 of 5</div>
 </section>
 
-<!-- PAGE 5 -->
+
+<!-- PAGE 5: FINAL CELEBRATION -->
 <section class="page" id="page5">
+
  <div class="emoji">🎆🎉🎇</div>
+
  <h1>Once Again, Happy Birthday!</h1>
+
  <h2>Dear Shishir ❤️</h2>
- <p>May your life always be filled with laughter, love, success and unforgettable moments!</p>
+
+ <p>
+  May your life always be filled with laughter,
+  love, success and unforgettable moments!
+ </p>
+
  <h1>🥳🎂💖</h1>
+
  <p>From your brother, Jyotismay</p>
- <button class="btn" onclick="launchFireworks()">🎆 Celebrate Again</button>
- <button class="btn" onclick="nextPage(1)">↻ Start Again</button>
+
+ <button class="btn" onclick="launchFireworks()">
+  🎆 Celebrate Again
+ </button>
+
+ <button class="btn" onclick="nextPage(1)">
+  ↻ Start Again
+ </button>
+
  <div class="page-number">Page 5 of 5</div>
 </section>
 
-<!-- Music control -->
-<button class="btn" id="musicButton"
- style="position:fixed;bottom:12px;right:10px;z-index:30;font-size:13px;padding:11px 15px"
- onclick="toggleMusic()">▶ Play Music</button>
 
 <script>
-const music=document.getElementById("music");
-let floatingStarted=false;
+const music = document.getElementById("music");
 
+let floatingStarted = false;
+let fireworksAnimationStarted = false;
+
+
+/* PAGE NAVIGATION */
 function showPage(number){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
+ document.querySelectorAll(".page").forEach(page=>{
+  page.classList.remove("active");
+ });
+
  document.getElementById("page"+number).classList.add("active");
 }
+
+
 function nextPage(number){
+
  showPage(number);
- if(number===5) launchFireworks();
+
+ if(number===5){
+  launchFireworks();
+ }
 }
+
+
+/* OPEN WEBSITE AND START MUSIC */
 function startWebsite(){
+
  showPage(2);
+
  if(!floatingStarted){
-  floatingStarted=true;
+  floatingStarted = true;
   createFloating();
  }
- music.play().then(()=>{
-  document.getElementById("musicButton").textContent="⏸ Pause Music";
- }).catch(()=>{
-  document.getElementById("musicButton").textContent="▶ Play Music";
+
+ // Start music after the visitor taps Open Me
+ music.play().catch(error=>{
+  console.log("Music could not start. Check birthday-song.mp3.");
  });
 }
-function toggleMusic(){
- if(music.paused){
-  music.play().then(()=>{
-   document.getElementById("musicButton").textContent="⏸ Pause Music";
-  }).catch(()=>{
-   alert("Please upload birthday-song.mp3 to your GitHub repository.");
-  });
- }else{
-  music.pause();
-  document.getElementById("musicButton").textContent="▶ Play Music";
- }
-}
+
+
+/* FLOATING BUTTERFLIES AND HEARTS */
 function createFloating(){
- const symbols=["🦋","💗","💕","🌸","✨","🎈","❤️"];
+
+ const symbols=[
+  "🦋","💗","💕","🌸","✨","🎈","❤️","💖"
+ ];
+
  setInterval(()=>{
+
   const item=document.createElement("div");
+
   item.className="floating";
-  item.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+
+  item.textContent=
+   symbols[Math.floor(Math.random()*symbols.length)];
+
   item.style.left=Math.random()*100+"vw";
-  item.style.fontSize=(20+Math.random()*22)+"px";
-  item.style.animationDuration=(5+Math.random()*5)+"s";
+
+  item.style.fontSize=
+   (20+Math.random()*22)+"px";
+
+  item.style.animationDuration=
+   (5+Math.random()*5)+"s";
+
   document.body.appendChild(item);
-  setTimeout(()=>item.remove(),11000);
+
+  setTimeout(()=>{
+   item.remove();
+  },11000);
+
  },650);
 }
+
+
+/* BLOW CANDLES */
 function blowCandles(){
+
  document.getElementById("cake").textContent="🍰";
- document.getElementById("cakeMessage").textContent="Wish made! May it come true! 🎉";
+
+ document.getElementById("cakeMessage").textContent=
+  "Wish made! May it come true! 🎉";
+
  launchFireworks();
 }
+
+
+/* OPEN SURPRISE LETTER */
 function openLetter(){
+
  document.getElementById("letterText").style.display="block";
+
  document.getElementById("letterHint").style.display="none";
 }
- 
-/* Fireworks */
+
+
+/* FIREWORKS */
 const canvas=document.getElementById("fireworks");
 const ctx=canvas.getContext("2d");
+
 let particles=[];
+
 function resizeCanvas(){
+
  canvas.width=window.innerWidth;
  canvas.height=window.innerHeight;
 }
+
 window.addEventListener("resize",resizeCanvas);
+
 resizeCanvas();
 
+
 function launchFireworks(){
+
  for(let i=0;i<7;i++){
+
   const x=Math.random()*canvas.width;
   const y=Math.random()*canvas.height*.65;
+
   for(let j=0;j<45;j++){
+
    const angle=Math.PI*2*j/45;
    const speed=1+Math.random()*4;
+
    particles.push({
-    x,y,
+    x:x,
+    y:y,
     vx:Math.cos(angle)*speed,
     vy:Math.sin(angle)*speed,
     life:70,
     color:`hsl(${Math.random()*360},100%,65%)`
    });
+
   }
  }
 }
+
+
 function animateFireworks(){
+
  ctx.clearRect(0,0,canvas.width,canvas.height);
+
  particles=particles.filter(p=>p.life>0);
+
  particles.forEach(p=>{
+
   p.x+=p.vx;
   p.y+=p.vy;
   p.vy+=.025;
   p.life--;
+
   ctx.globalAlpha=p.life/70;
   ctx.fillStyle=p.color;
+
   ctx.beginPath();
   ctx.arc(p.x,p.y,3,0,Math.PI*2);
   ctx.fill();
+
  });
+
  ctx.globalAlpha=1;
+
  requestAnimationFrame(animateFireworks);
 }
+
 animateFireworks();
+
 </script>
+
 </body>
 </html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday Shishir ❤️</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:'Trebuchet MS',sans-serif;
+ background:linear-gradient(135deg,#ffe2ed,#eadfff,#dff6ff);
+ color:#70415f;text-align:center;overflow-x:hidden;
+}
+.page{
+ min-height:100vh;display:none;
+ flex-direction:column;justify-content:center;
+ align-items:center;padding:30px 18px;
+ position:relative;z-index:2;
+}
+.page.active{display:flex;animation:appear .7s ease}
+@keyframes appear{
+ from{opacity:0;transform:translateX(35px)}
+ to{opacity:1;transform:translateX(0)}
+}
+h1{
+ font-size:clamp(35px,9vw,55px);
+ color:#ed579b;text-shadow:2px 3px white;
+ margin:12px 0
+}
+h2{color:#dc5797;font-size:29px;margin:15px}
+p{line-height:1.7}
+.emoji{font-size:65px;margin:15px}
+.btn{
+ background:linear-gradient(120deg,#ff70a9,#a37bfa);
+ color:white;border:0;border-radius:30px;
+ padding:14px 28px;font-size:17px;
+ font-weight:bold;margin:18px 5px;
+ box-shadow:0 5px 15px #9d609c55;
+ cursor:pointer
+}
+.btn:active{transform:scale(.95)}
+.card{
+ width:min(95%,480px);padding:25px;
+ background:#ffffffd9;border:3px solid white;
+ border-radius:28px;box-shadow:0 8px 25px #b67aa544;
+ margin:18px auto
+}
+.small{font-size:13px;color:#987c9a;margin-top:12px}
+
+/* SINGLE PHOTO FRAME */
+.photo-frame{
+ width:min(88vw,390px);
+ padding:12px;
+ border-radius:48% 48% 25px 25px;
+ background:linear-gradient(135deg,#fff5d8,#e7b86d,#fff0c5,#d69c56,#fff0cf);
+ box-shadow:0 0 0 5px #fff7e5,
+ 0 0 0 10px #d99cbe,
+ 0 15px 40px #9e648755;
+ margin:25px auto;
+ position:relative
+}
+.photo-inner{
+ padding:9px;background:linear-gradient(135deg,#fff,#f5d7e8);
+ border-radius:48% 48% 17px 17px
+}
+.photo-inner img{
+ width:100%;height:440px;max-height:60vh;
+ object-fit:cover;
+ border-radius:48% 48% 12px 12px;
+ display:block
+}
+.frame-caption{
+ padding:14px 5px 8px;
+ color:#b15b89;font-size:20px;font-weight:bold
+}
+.frame-decoration{
+ position:absolute;font-size:32px;
+ filter:drop-shadow(0 3px 3px #ad6b7555)
+}
+.d1{top:12px;left:-15px}
+.d2{top:12px;right:-15px}
+.d3{bottom:45px;left:-17px}
+.d4{bottom:45px;right:-17px}
+
+/* Cake */
+.cake{font-size:110px;animation:bounce 1.5s infinite}
+@keyframes bounce{50%{transform:translateY(-12px)}}
+
+/* Letter */
+.letter{
+ text-align:left;white-space:pre-line;
+ font-size:17px;line-height:1.9;
+ color:#754565
+}
+
+/* Floating decorations */
+.float{
+ position:fixed;bottom:-70px;
+ pointer-events:none;z-index:1;
+ animation:up linear forwards
+}
+@keyframes up{
+ to{transform:translateY(-120vh) rotate(360deg);opacity:0}
+}
+#fireworks{
+ position:fixed;inset:0;
+ width:100%;height:100%;
+ pointer-events:none;z-index:5
+}
+footer{padding:20px}
+</style>
+</head>
+
+<body>
+<canvas id="fireworks"></canvas>
+
+<!-- PAGE 1: WELCOME -->
+<section class="page active" id="page1">
+ <div class="emoji">🎈🧸🎁🎈</div>
+ <p>Hey Shishir! ❤️</p>
+ <h1>Something Special<br>For You!</h1>
+ <div class="card">
+  <div class="emoji">🎀🎁🎀</div>
+  <h2>A Birthday Surprise</h2>
+  <p>Someone has made something special for you!</p>
+  <button class="btn" onclick="startWebsite()">
+   Open Me 💝
+  </button>
+ </div>
+ <p class="small">Made with love by Jyotismay ❤️</p>
+</section>
+
+<!-- PAGE 2: PHOTO -->
+<section class="page" id="page2">
+ <p>✨ A Special Person ✨</p>
+ <h1>Happy Birthday!</h1>
+ <h2>Shishir ❤️</h2>
+
+ <div class="photo-frame">
+  <span class="frame-decoration d1">🦋</span>
+  <span class="frame-decoration d2">💖</span>
+  <span class="frame-decoration d3">🌸</span>
+  <span class="frame-decoration d4">🦋</span>
+
+  <div class="photo-inner">
+   <!-- REPLACE shishir.jpg WITH YOUR PHOTO FILE NAME -->
+   <img src="shishir.jpg" alt="Shishir's Birthday Photo"
+   onerror="this.style.background='#f8dce9';this.style.minHeight='300px';this.alt='Upload shishir.jpg to show the photo'">
+   <div class="frame-caption">Our Special Star ✨</div>
+  </div>
+ </div>
+
+ <p>Keep smiling and shining always! 🌷</p>
+ <button class="btn" onclick="nextPage(3)">Next Surprise ➜</button>
+</section>
+
+<!-- PAGE 3: CAKE -->
+<section class="page" id="page3">
+ <div class="emoji">🎉🎈🎉</div>
+ <h1>Birthday Cake!</h1>
+ <div class="card">
+  <div class="cake">🎂</div>
+  <h2>Make A Wish!</h2>
+  <div id="candles" style="font-size:35px">🕯️🕯️🕯️</div>
+  <p>Close your eyes and make a beautiful wish.</p>
+  <button class="btn" onclick="blowCandles()">Blow Candles 💨</button>
+  <p id="wish">Your special wish is waiting! 💗</p>
+ </div>
+ <button class="btn" onclick="nextPage(4)">Next Surprise ➜</button>
+</section>
+
+<!-- PAGE 4: LETTER -->
+<section class="page" id="page4">
+ <div class="emoji">💌🌸💌</div>
+ <h1>A Letter For You</h1>
+ <div class="card">
+  <h2>Dear Shishir ❤️</h2>
+  <button class="btn" id="openLetter" onclick="showLetter()">
+   Open My Letter 💌
+  </button>
+  <div class="letter" id="letter" style="display:none">
+Happy Birthday, Shishir! 🎂❤️
+
+On your special day, I wish you endless happiness, success, good health and lots of beautiful memories.
+
+You are not just my brother, you are also a special part of my life.
+
+May all your dreams come true. Keep smiling, keep shining and never stop being amazing.
+
+Enjoy every moment of your birthday!
+
+With lots of love,
+Your Brother,
+Jyotismay ❤️
+
+Once again, Happy Birthday! 🎉
+  </div>
+ </div>
+ <button class="btn" onclick="nextPage(5)">Final Surprise ➜</button>
+</section>
+
+<!-- PAGE 5: FIREWORKS -->
+<section class="page" id="page5">
+ <div class="emoji">🎆🎇🎆</div>
+ <h1>Happy Birthday!</h1>
+ <h1>Shishir 🥳</h1>
+ <div class="card">
+  <div class="emoji">🎂🎁❤️</div>
+  <h2>Stay Happy Forever!</h2>
+  <p>May your life be filled with love, laughter and success.</p>
+  <button class="btn" onclick="fireworks()">Launch Fireworks 🎆</button>
+ </div>
+ <p>Lots of love from Jyotismay ❤️</p>
+ <button class="btn" onclick="nextPage(1)">Replay Again ↻</button>
+ <footer>Made with ❤️ for Shishir | 11 December 2026</footer>
+</section>
+
+<audio id="music" src="birthday-song.mp3" loop preload="auto"></audio>
+
+<script>
+// PAGE NAVIGATION
+function nextPage(number){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('page'+number).classList.add('active');
+ window.scrollTo(0,0);
+ if(number===5)fireworks();
+}
+
+// START WEBSITE + MUSIC
+function startWebsite(){
+ const music=document.getElementById('music');
+ music.play().catch(()=>{});
+ createFloating();
+ nextPage(2);
+}
+
+// FLOATING HEARTS AND BUTTERFLIES
+function createFloating(){
+ const emojis=['💗','💕','🦋','🎈','💖','🌸','✨','🎉'];
+ setInterval(()=>{
+  let e=document.createElement('div');
+  e.className='float';
+  e.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left=Math.random()*95+'vw';
+  e.style.fontSize=(20+Math.random()*25)+'px';
+  e.style.animationDuration=(5+Math.random()*5)+'s';
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),11000);
+ },500);
+}
+
+// BLOW CANDLES
+function blowCandles(){
+ document.getElementById('candles').textContent='💨💨💨';
+ document.getElementById('wish').textContent=
+ 'Your wish is on its way! May all your dreams come true! ❤️';
+ fireworks();
+}
+
+// OPEN LETTER
+function showLetter(){
+ document.getElementById('letter').style.display='block';
+ document.getElementById('openLetter').style.display='none';
+}
+
+// FIREWORKS
+const canvas=document.getElementById('fireworks');
+const ctx=canvas.getContext('2d');
+let particles=[];
+function resize(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener('resize',resize);
+
+function burst(x,y){
+ for(let i=0;i<65;i++){
+  let a=Math.random()*Math.PI*2;
+  let s=1+Math.random()*5;
+  particles.push({
+   x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,
+   life:65,color:`hsl(${Math.random()*360},100%,65%)`
+  });
+ }
+}
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ particles=particles.filter(p=>p.life>0);
+ particles.forEach(p=>{
+  p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.life--;
+  ctx.globalAlpha=p.life/65;
+  ctx.fillStyle=p.color;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,3,0,Math.PI*2);
+  ctx.fill();
+ });
+ ctx.globalAlpha=1;
+ requestAnimationFrame(animate);
+}
+animate();
+
+function fireworks(){
+ for(let i=0;i<7;i++){
+  setTimeout(()=>{
+   burst(
+    40+Math.random()*(canvas.width-80),
+    50+Math.random()*(canvas.height*.55)
+   );
+  },i*300);
+ }
+}
+</script>
+</body>
+    </html>
+    
